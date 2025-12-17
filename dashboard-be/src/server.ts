@@ -1,13 +1,13 @@
-import app from './index'
-import { env } from './configs/env'
-import { connectDB } from './configs/db'
+import dotenv from "dotenv";
+dotenv.config();
 
-async function bootstrap() {
-  await connectDB()
+import app from "./app";
+import connectDB from "./config/db";
 
-  app.listen(env.port, () => {
-    console.log(`Server running on port ${env.port}`)
-  })
-}
-bootstrap()
+const PORT = process.env.PORT || 5000;
 
+connectDB();
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
