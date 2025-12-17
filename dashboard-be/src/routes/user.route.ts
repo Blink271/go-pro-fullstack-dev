@@ -1,8 +1,11 @@
-import { Router } from "express";
-import { createUser } from "../controllers/user.controller";
+import { Router } from 'express';
+import { register, login, getMe } from '@/controllers/user.controller';
+import { authenticate } from '@/middlewares/auth/auth.middleware';
 
 const router = Router();
 
-router.post("/", createUser);
+router.post('/register', register);
+router.post('/login', login);
+router.get('/me', authenticate, getMe);
 
 export default router;

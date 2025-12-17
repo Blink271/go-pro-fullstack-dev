@@ -1,6 +1,8 @@
 import express, { Application } from "express";
 import cors from "cors";
 import userRoutes from "./routes/user.route";
+import { errorHandler } from '@/middlewares/error.middleware';
+import '@/types';
 
 const app: Application = express();
 
@@ -12,5 +14,6 @@ app.get("/health", (_, res) => {
 });
 
 app.use("/api/users", userRoutes);
+app.use(errorHandler);
 
 export default app;
