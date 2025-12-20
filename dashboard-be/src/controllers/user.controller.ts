@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import jwt from 'jsonwebtoken';
+import jwt, {SignOptions} from 'jsonwebtoken';
 import User from '@/models/user.model';
 import { env } from '@/config/env';
 import { AppError } from '@/common/errors/app.error';
@@ -39,7 +39,7 @@ export const login = catchAsync(async (req: Request, res: Response) => {
   const accessToken = jwt.sign(
     { userId: user._id, role: user.role },
     env.JWT_ACCESS_SECRET,
-    { expiresIn: env.JWT_ACCESS_EXPIRES_IN }
+    { expiresIn: env.JWT_ACCESS_EXPIRES_IN as SignOptions['expiresIn'] }
   );
 
   res.json({
